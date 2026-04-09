@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modellamed – Frumusețe & Recuperare Medicală</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --offwhite: #FDF9F5;
+    --rose: #F2C9C9;
+    --rose-deep: #E8A8A8;
+    --rose-muted: #F7E0E0;
+    --blush: #FBF0EE;
+    --text-dark: #3A2E2E;
+    --text-mid: #6B5555;
+    --text-light: #A08888;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --border: rgba(194,160,150,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(253,249,245,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding .3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: .08em;
+    color: var(--text-dark);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rose-deep); font-style: italic; }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--text-mid); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--rose-deep); }
+
+  .nav-cta {
+    background: var(--rose-deep);
+    color: #fff !important;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 500 !important;
+    transition: background .2s, transform .15s !important;
+  }
+  .nav-cta:hover { background: #d49090 !important; transform: translateY(-1px); }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--text-dark);
+    border-radius: 2px;
+    transition: all .3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
+    background: var(--offwhite); z-index: 99;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 32px;
+    opacity: 0; transform: translateY(-10px);
+    transition: opacity .3s, transform .3s;
+  }
+  .mobile-menu.show { display: flex; opacity: 1; transform: translateY(0); }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300;
+    color: var(--text-dark); text-decoration: none;
+    transition: color .2s;
+  }
+  .mobile-menu a:hover { color: var(--rose-deep); }
+  .mobile-menu .mob-cta {
+    margin-top: 8px;
+    background: var(--rose-deep); color: #fff !important;
+    padding: 14px 40px; border-radius: 50px;
+    font-size: 1rem !important;
+    font-family: 'DM Sans', sans-serif !important;
+    letter-spacing: .08em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 70% 50%, rgba(242,201,201,.35) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(201,169,110,.12) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  .hero-decoration {
+    position: absolute; right: -60px; top: 50%;
+    transform: translateY(-50%);
+    width: 560px; height: 560px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,168,168,.3);
+    pointer-events: none;
+  }
+  .hero-decoration::before {
+    content: '';
+    position: absolute; inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,168,168,.2);
+  }
+  .hero-decoration::after {
+    content: '';
+    position: absolute; inset: 70px;
+    border-radius: 50%;
+    border: 1px solid rgba(232,168,168,.15);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 640px;
+    animation: fadeUp .9s ease both;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--rose-deep);
+    border: 1px solid var(--rose-deep);
+    padding: 6px 16px; border-radius: 50px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-mid);
+    max-width: 520px;
+    margin-bottom: 44px;
+  }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--text-dark);
+    color: #fff;
+    padding: 15px 36px; border-radius: 50px;
+    font-size: .88rem; letter-spacing: .08em;
+    text-decoration: none;
+    transition: transform .2s, background .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #2a2020; transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1px solid var(--rose-deep);
+    color: var(--rose-deep);
+    padding: 15px 36px; border-radius: 50px;
+    font-size: .88rem; letter-spacing: .08em;
+    text-decoration: none;
+    transition: all .2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--rose-muted); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp .9s .2s ease both;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 300;
+    color: var(--text-dark);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: .78rem; color: var(--text-light);
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SPRING OFFER ── */
+  .spring-offer {
+    background: linear-gradient(135deg, var(--rose-muted) 0%, var(--gold-light) 100%);
+    padding: 56px 48px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .spring-offer::before {
+    content: '✿';
+    position: absolute; font-size: 200px; opacity: .05;
+    top: -40px; right: -20px; line-height: 1;
+  }
+  .spring-offer .tag {
+    display: inline-block;
+    background: var(--rose-deep); color: #fff;
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 50px; margin-bottom: 20px;
+  }
+  .spring-offer h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400; color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+  .spring-offer p {
+    max-width: 600px; margin: 0 auto 28px;
+    color: var(--text-mid); line-height: 1.7; font-size: .95rem;
+  }
+  .spring-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; color: var(--text-dark); font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .spring-price span { font-size: 1rem; color: var(--text-light); }
+  .spring-offer .offer-list {
+    display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+    margin-bottom: 32px; list-style: none;
+  }
+  .spring-offer .offer-list li {
+    background: rgba(255,255,255,.6);
+    padding: 10px 20px; border-radius: 50px;
+    font-size: .85rem; color: var(--text-dark);
+  }
+  .spring-offer .offer-list li::before { content: '✔ '; color: var(--rose-deep); }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 48px; }
+
+  .section-label {
+    font-size: .7rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--rose-deep); margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300; color: var(--text-dark);
+    line-height: 1.2; margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--text-mid); font-size: .97rem; line-height: 1.75;
+    max-width: 560px;
+  }
+
+  /* ── SERVICES GRID ── */
+  .services { background: var(--cream); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+
+  .service-card {
+    background: var(--offwhite);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 36px;
+    transition: transform .25s, box-shadow .25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--rose-deep), var(--gold));
+    opacity: 0; transition: opacity .25s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(160,120,120,.1); }
+  .service-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--rose-muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 24px;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400;
+    color: var(--text-dark); margin-bottom: 12px;
+  }
+
+  .service-card p {
+    font-size: .88rem; line-height: 1.7;
+    color: var(--text-mid); margin-bottom: 24px;
+  }
+
+  .price-badge {
+    display: inline-flex; align-items: baseline; gap: 4px;
+  }
+  .price-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--text-dark); font-weight: 400;
+  }
+  .price-unit { font-size: .78rem; color: var(--text-light); }
+
+  /* ── PRICING DETAILED ── */
+  .pricing { background: var(--blush); }
+
+  .pricing-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin: 40px 0 32px;
+  }
+  .tab-btn {
+    padding: 10px 22px; border-radius: 50px;
+    border: 1px solid var(--border);
+    background: transparent; cursor: pointer;
+    font-size: .82rem; letter-spacing: .08em; color: var(--text-mid);
+    transition: all .2s; font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active {
+    background: var(--rose-deep); border-color: var(--rose-deep);
+    color: #fff;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeUp .3s ease; }
+
+  .price-table {
+    border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    background: var(--offwhite);
+  }
+  .price-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row:nth-child(even) { background: rgba(242,201,201,.06); }
+  .price-row-label {
+    font-size: .9rem; color: var(--text-mid); flex: 1;
+  }
+  .price-row-label strong {
+    display: block; color: var(--text-dark); margin-bottom: 2px;
+    font-weight: 500;
+  }
+  .price-row-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--rose-deep);
+    white-space: nowrap; font-weight: 400;
+  }
+  .promo-tag {
+    font-size: .7rem; background: var(--gold-light);
+    color: var(--text-dark); padding: 2px 10px; border-radius: 50px;
+    margin-left: 8px; white-space: nowrap;
+  }
+
+  /* ── WHY US ── */
+  .why { background: var(--text-dark); color: #fff; }
+  .why .section-label { color: var(--rose); }
+  .why .section-title { color: #fff; }
+  .why .section-sub { color: rgba(255,255,255,.6); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px; margin-top: 56px;
+  }
+  .why-item {
+    padding: 32px 28px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px;
+    transition: border-color .2s, transform .2s;
+  }
+  .why-item:hover { border-color: rgba(242,201,201,.4); transform: translateY(-4px); }
+  .why-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; color: var(--rose);
+    opacity: .5; line-height: 1; margin-bottom: 16px;
+  }
+  .why-item h4 {
+    font-size: 1rem; font-weight: 500; margin-bottom: 10px; color: #fff;
+  }
+  .why-item p { font-size: .85rem; color: rgba(255,255,255,.5); line-height: 1.7; }
+
+  /* ── CTA STRIP ── */
+  .cta-strip {
+    background: linear-gradient(135deg, var(--rose-muted), var(--cream));
+    text-align: center; padding: 88px 48px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cta-strip h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 300; color: var(--text-dark);
+    line-height: 1.2; margin-bottom: 20px;
+  }
+  .cta-strip h2 em { font-style: italic; color: var(--rose-deep); }
+  .cta-strip p { color: var(--text-mid); margin-bottom: 36px; font-size: .97rem; }
+  .cta-strip .tel {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--text-dark);
+    display: block; margin-bottom: 32px;
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .cta-strip .tel:hover { color: var(--rose-deep); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--cream); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; margin-top: 48px;
+  }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 400;
+    margin-bottom: 28px; color: var(--text-dark);
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 24px;
+  }
+  .contact-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--rose-muted); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .contact-item a { color: var(--text-mid); text-decoration: none; font-size: .93rem; transition: color .2s; }
+  .contact-item a:hover { color: var(--rose-deep); }
+  .contact-item p { color: var(--text-mid); font-size: .93rem; line-height: 1.6; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; padding: 14px 20px;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--offwhite);
+    font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    color: var(--text-dark);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  .contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--rose-deep);
+    box-shadow: 0 0 0 3px rgba(232,168,168,.15);
+  }
+  .contact-form textarea { resize: vertical; min-height: 120px; }
+  .contact-form button {
+    background: var(--rose-deep); color: #fff;
+    border: none; padding: 15px; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    letter-spacing: .08em; cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .contact-form button:hover { background: #d49090; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark); color: rgba(255,255,255,.4);
+    text-align: center; padding: 32px 48px;
+    font-size: .82rem;
+  }
+  footer a { color: var(--rose); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { padding: 100px 24px 64px; }
+    .hero-decoration { width: 300px; height: 300px; right: -80px; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    section { padding: 64px 24px; }
+    .spring-offer { padding: 48px 24px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cta-strip { padding: 64px 24px; }
+    footer { padding: 28px 24px; }
+    .price-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Modella<span>med</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#preturi">Prețuri</a></li>
+    <li><a href="#despre">De ce noi</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:0752218303" class="nav-cta">Programează-te</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicii" onclick="closeMobile()">Servicii</a>
+  <a href="#preturi" onclick="closeMobile()">Prețuri</a>
+  <a href="#despre" onclick="closeMobile()">De ce noi</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="tel:0752218303" class="mob-cta">📞 Programează-te acum</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="acasa">
+  <div class="hero-bg"></div>
+  <div class="hero-decoration"></div>
+  <div>
+    <div class="hero-content">
+      <span class="hero-badge">✦ Clinică de Estetică & Recuperare — Aiud</span>
+      <h1>Redescoperă<br><em>cea mai frumoasă</em><br>versiune a ta</h1>
+      <p>Tehnologie medicală de ultimă generație, îngrijire personalizată și rezultate vizibile. Tratamente estetice, epilare definitivă și recuperare medicală — totul într-un singur loc.</p>
+      <div class="hero-btns">
+        <a href="tel:0752218303" class="btn-primary">Programează consultație gratuită</a>
+        <a href="#servicii" class="btn-secondary">Descoperă serviciile</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">BTL</div>
+        <div class="stat-label">Aparatură certificată</div>
+      </div>
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Tratamente premium</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Non-invaziv</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPRING OFFER -->
+<div class="spring-offer reveal">
+  <span class="tag">✿ Ofertă Specială de Primăvară</span>
+  <h2>Pachet Detox & Remodelare Corporală</h2>
+  <p>Primăvara este momentul perfect pentru revitalizare! Profită acum de oferta pregătită special pentru tine și redescoperă cea mai bună versiune a ta.</p>
+  <ul class="offer-list">
+    <li>10 ședințe Drenaj Limfatic</li>
+    <li>5 ședințe Remodelare Corporală</li>
+  </ul>
+  <div class="spring-price">650 lei <span>/ pachet complet</span></div>
+  <a href="tel:0752218303" class="btn-primary">Rezervă locul tău — locuri limitate!</a>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicii">
+  <div class="section-label">Serviciile noastre</div>
+  <h2 class="section-title">Tratamente personalizate<br>pentru corpul și fața ta</h2>
+  <p class="section-sub">Folosim cele mai avansate echipamente BTL pentru rezultate sigure, non-invazive și de lungă durată.</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="card-icon">✨</div>
+      <h3>Epilare Definitivă</h3>
+      <p>Scapă pentru totdeauna de grijile epilării. Tratament sigur, rapid și eficient pentru toate zonele corpului, cu rezultate permanente.</p>
+      <div class="price-badge">
+        <span class="price-num">450 lei</span>
+        <span class="price-unit">/ full body</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-icon">🔬</div>
+      <h3>BTL Laser 6000 — Recuperare Medicală</h3>
+      <p>Singura alternativă non-invazivă în tratamentul afecțiunilor cronice. Extrem de eficient în accelerarea vindecării și managementul durerii — acnee, cicatrici, artrită, artroză și multe altele.</p>
+      <div class="price-badge">
+        <span class="price-num">60–65 lei</span>
+        <span class="price-unit">/ ședință</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-icon">💎</div>
+      <h3>BTL Exilis Ultra — Remodelare & Lifting</h3>
+      <p>Cel mai nou aparat de remodelare corporală. Ideal pentru eliminarea grăsimii în exces, lifting facial non-invaziv și tonifierea corpului fără niciun timp de recuperare.</p>
+      <div class="price-badge">
+        <span class="price-num">130–300 lei</span>
+        <span class="price-unit">/ ședință</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-icon">🌿</div>
+      <h3>BTL Lymphastim — Drenaj Limfatic</h3>
+      <p>Crește metabolismul local, stimulează circulația și ajută la regenerarea țesuturilor. Rezultate vizibile încă de la primele ședințe.</p>
+      <div class="price-badge">
+        <span class="price-num">100 lei</span>
+        <span class="price-unit">/ ședință</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-icon">🌸</div>
+      <h3>Tratare Acnee, Cuperoză & Rozacee</h3>
+      <p>Soluții dovedite clinic pentru pielea problematică. Recuperezi încrederea în propria piele cu tratamente blânde și eficiente.</p>
+      <div class="price-badge">
+        <span class="price-num">Consultație</span>
+        <span class="price-unit">gratuită</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="card-icon">🩺</div>
+      <h3>Remodelare & Rejuvenare Facială</h3>
+      <p>Lifting complet al feței — frunte, arcade, pleoape, pometi, bărbie, gât, decolteu. Efect vizibil de la prima ședință, fără bisturiu.</p>
+      <div class="price-badge">
+        <span class="price-num">300 lei</span>
+        <span class="price-unit">/ față completă</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING DETAILED -->
+<section class="pricing" id="preturi">
+  <div class="section-label">Tarife transparente</div>
+  <h2 class="section-title">Prețuri clare,<br>fără surprize</h2>
+  <p class="section-sub">Pachetele noastre îți oferă cel mai bun raport calitate-preț cu ședințe bonus incluse.</p>
+
+  <div class="pricing-tabs">
+    <button class="tab-btn active" onclick="showTab('laser')">BTL Laser 6000</button>
+    <button class="tab-btn" onclick="showTab('exilis-face')">Exilis Ultra — Față</button>
+    <button class="tab-btn" onclick="showTab('exilis-body')">Exilis Ultra — Corp</button>
+    <button class="tab-btn" onclick="showTab('lympha')">Lymphastim</button>
+    <button class="tab-btn" onclick="showTab('epilare')">Epilare Definitivă</button>
+  </div>
+
+  <div id="laser" class="tab-content active">
+    <div class="price-table">
+      <div class="price-row">
+        <div class="price-row-label"><strong>Ședință Laser — Afecțiuni de piele</strong>Acnee, arsuri, cicatrici, eczeme, herpes, onicomicoză, pinteni calcaneeni — 10 min</div>
+        <div class="price-row-price">65 lei</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Pachet 5 ședințe piele</strong>+ 1 ședință GRATUITĂ</div>
+        <div class="price-row-price">325 lei <span class="promo-tag">+1 gratis</span></div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Ședință Laser — Recuperare medicală</strong>Artrite, artroze, contracturi musculare, dureri cervicale, dorsalgie, tendinopatii etc.</div>
+        <div class="price-row-price">60 lei</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Pachet 5 ședințe recuperare</strong>+ 1 ședință GRATUITĂ</div>
+        <div class="price-row-price">300 lei <span class="promo-tag">+1 gratis</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="exilis-face" class="tab-content">
+    <div class="price-table">
+      <div class="price-row">
+        <div class="price-row-label"><strong>Lifting față completă</strong>Toată fața + ser cu vitamine/colagen — 1h 30 min</div>
+        <div class="price-row-price">300 lei</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Pachet 5+1 — Față completă</strong>+ 1 ședință masaj drenaj BONUS</div>
+        <div class="price-row-price">1500 lei <span class="promo-tag">+1 gratis</span></div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Ședință o zonă — Față</strong>Frunte, pleoape, cearcăne, pomeți, buze, bărbie, gât, decolteu — 30 min</div>
+        <div class="price-row-price">130 lei</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Pachet 5+1 — o zonă față</strong>+ 1 ședință masaj drenaj BONUS</div>
+        <div class="price-row-price">650 lei <span class="promo-tag">+1 gratis</span></div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Pachet 6+2 — o zonă față</strong>+ 2 ședințe masaj drenaj BONUS</div>
+        <div class="price-row-price">780 lei <span class="promo-tag">+2 gratuite</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="exilis-body" class="tab-content">
+    <div class="price-table">
+      <div class="price-row">
+        <div class="price-row-label"><strong>Ședință o zonă corp — 40 min</strong>Abdomen, brațe, coapse, șolduri, fese, genunchi, sâni, subfesieri etc.</div>
+        <div class="price-row-price">150 lei</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Pachet 5+1 — o zonă corp</strong>1 ședință GRATUITĂ inclusă</div>
+        <div class="price-row-price">700 lei <span class="promo-tag">+1 gratis</span></div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Pachet 6+2 — o zonă corp</strong>+ 1 ședință masaj drenaj BONUS</div>
+        <div class="price-row-price">900 lei <span class="promo-tag">+2 gratuite</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lympha" class="tab-content">
+    <div class="price-table">
+      <div class="price-row">
+        <div class="price-row-label"><strong>Ședință Drenaj Limfatic</strong>Stimulare circulație, reducere retenție apă, regenerare țesuturi</div>
+        <div class="price-row-price">100 lei</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Pachet 5+2 ședințe</strong>2 ședințe GRATUITE incluse</div>
+        <div class="price-row-price">500 lei <span class="promo-tag">+2 gratuite</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="epilare" class="tab-content">
+    <div class="price-table">
+      <div class="price-row">
+        <div class="price-row-label"><strong>Epilare Definitivă Full Body</strong>Toate zonele corpului — tratament complet</div>
+        <div class="price-row-price">450 lei</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-label"><strong>Consultație inițială</strong>Diagnostic și plan de tratament personalizat</div>
+        <div class="price-row-price">GRATUITĂ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="despre">
+  <div class="section-label">De ce Modellamed</div>
+  <h2 class="section-title" style="color:#fff;">Nu doar un salon.<br>O transformare reală.</h2>
+  <p class="section-sub">Alegem să investim în aparatură medicală certificată, pentru că sănătatea ta nu poate fi un compromis.</p>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-num">01</div>
+      <h4>Aparatură BTL Certificată</h4>
+      <p>Tehnologie medicală de vârf, folosită în clinici din toată Europa. Rezultate dovedite clinic, fără riscuri.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">02</div>
+      <h4>100% Non-invaziv</h4>
+      <p>Niciun bisturiu, niciun timp de recuperare. Intri, faci ședința și îți continui ziua normală.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">03</div>
+      <h4>Tratament Personalizat</h4>
+      <p>Fiecare corp este unic. Începem cu un diagnostic gratuit și construim un plan adaptat nevoilor tale.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">04</div>
+      <h4>Rezultate Vizibile</h4>
+      <p>De la prima ședință observi o diferență. Tratamentele noastre sunt concepute pentru efecte reale și de durată.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip reveal">
+  <h2>Ești la un pas de a fi<br><em>cea mai bună versiune a ta</em></h2>
+  <p>Programează-te la un diagnostic inițial gratuit și descoperă ce tratament ți se potrivește.</p>
+  <a href="tel:0752218303" class="tel">📞 0752 218 303</a>
+  <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+    <a href="tel:0752218303" class="btn-primary">Sună acum</a>
+    <a href="https://www.instagram.com/modellamed/" target="_blank" class="btn-secondary">Instagram @modellamed</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Contact & Programări</div>
+  <h2 class="section-title">Vino să te cunoaștem</h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Ne găsești la Aiud</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <p>Piața Iuliu Maniu nr. 36H<br>Aiud 515200, Alba</p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <a href="tel:0752218303">0752 218 303</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📸</div>
+        <a href="https://www.instagram.com/modellamed/" target="_blank">@modellamed — urmărește-ne pe Instagram</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <p>Luni – Sâmbătă<br>09:00 – 19:00</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form">
+        <input type="text" placeholder="Numele tău">
+        <input type="tel" placeholder="Numărul de telefon">
+        <input type="text" placeholder="Serviciu dorit (opțional)">
+        <textarea placeholder="Mesaj sau întrebare (opțional)"></textarea>
+        <button onclick="handleForm(event)">Trimite cererea de programare</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Modellamed — Toate drepturile rezervate · Piața Iuliu Maniu 36H, Aiud · <a href="tel:0752218303">0752 218 303</a> · <a href="https://www.instagram.com/modellamed/" target="_blank">Instagram</a></p>
+</footer>
+
+<script>
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobileMenu');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mob.classList.toggle('show');
+    document.body.style.overflow = mob.classList.contains('show') ? 'hidden' : '';
+  });
+  function closeMobile() {
+    ham.classList.remove('open');
+    mob.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  // Tabs
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✓ Cerere trimisă! Te contactăm în curând.';
+    btn.style.background = '#7cad7c';
+    setTimeout(() => {
+      btn.textContent = 'Trimite cererea de programare';
+      btn.style.background = '';
+    }, 4000);
+  }
+</script>
+</body>
+</html>
